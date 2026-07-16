@@ -1,0 +1,185 @@
+
+    <section class="magazine-hero" data-track-section="revista-hero" data-testid="revista-hero">
+      <div class="container">
+        <app-breadcrumb [items]="breadcrumbs" />
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow--light">Revista DAG</p>
+            <h1>Novidades para decidir melhor a sua compra</h1>
+            <p>
+              A Revista DAG reúne lançamentos, oportunidades comerciais e conteúdo para quem
+              movimenta o varejo de higiene e beleza no Ceará.
+            </p>
+            <a
+              pButton
+              href="#leitor"
+              data-track="cta-abrir-edicao-atual"
+              data-testid="open-current-edition"
+            >
+              Abrir edição atual
+              <i class="pi pi-arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+          @if (currentEdition(); as current) {
+            <figure class="hero-cover">
+              <span class="cover-asterisk" aria-hidden="true">*</span>
+              <img
+                [ngSrc]="current.cover.url"
+                [width]="current.cover.width"
+                [height]="current.cover.height"
+                priority
+                sizes="(max-width: 720px) 72vw, 34vw"
+                [alt]="current.cover.alt"
+              />
+              <figcaption>
+                Edição {{ current.edition }} · {{ current.month }} de {{ current.year }}
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="leitor" class="section reader-section" data-track-section="leitor-revista">
+      <div class="container">
+        <div class="reader-heading">
+          <div>
+            <p class="eyebrow">Leitor digital</p>
+            <h2>{{ selectedEdition().title }}</h2>
+            <p class="lede">
+              {{ selectedEdition().month | titlecase }} de {{ selectedEdition().year }} ·
+              visualizador demonstrativo
+            </p>
+          </div>
+          <button
+            pButton
+            type="button"
+            severity="secondary"
+            outlined
+            (click)="share(selectedEdition())"
+            data-track="share-edicao-leitor"
+            aria-label="Compartilhar edição selecionada"
+          >
+            <i class="pi pi-share-alt" aria-hidden="true"></i>
+            Compartilhar
+          </button>
+        </div>
+
+        <div class="reader-shell" data-testid="magazine-viewer">
+          <div class="reader-toolbar" aria-label="Controles do leitor demonstrativo">
+            <span><i class="pi pi-book" aria-hidden="true"></i> Revista DAG</span>
+            <span>Página 1 de 1 · prévia</span>
+          </div>
+          <div class="reader-canvas">
+            <img
+              [ngSrc]="selectedEdition().cover.url"
+              [width]="selectedEdition().cover.width"
+              [height]="selectedEdition().cover.height"
+              sizes="(max-width: 760px) 82vw, 540px"
+              [alt]="selectedEdition().cover.alt"
+            />
+            <div class="reader-note">
+              <span aria-hidden="true">*</span>
+              <p>
+                <strong>Prévia da edição.</strong> O flipbook completo será conectado ao CMS ou
+                provedor de publicações na integração.
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="share-status" role="status" aria-live="polite">{{ shareStatus() }}</p>
+      </div>
+    </section>
+
+    @defer (on viewport) {
+      <section class="section archive section--tint" data-track-section="edicoes-anteriores">
+        <div class="container">
+          <div class="archive-heading">
+            <div>
+              <p class="eyebrow">Arquivo DAG</p>
+              <h2>Leia as últimas edições</h2>
+            </div>
+            <p class="lede">
+              Oito edições demonstrativas organizadas para consulta rápida e compartilhamento com
+              sua equipe.
+            </p>
+          </div>
+
+          <div class="edition-grid" data-testid="magazine-editions">
+            @for (edition of editions(); track edition.id) {
+              <article class="edition-card" [class.is-current]="edition.isCurrent">
+                <button
+                  type="button"
+                  class="cover-button"
+                  (click)="openEdition(edition)"
+                  [attr.aria-label]="'Abrir ' + edition.title"
+                  [attr.data-track]="'abrir-edicao-' + edition.edition"
+                >
+                  <img
+                    [ngSrc]="edition.cover.url"
+                    [width]="edition.cover.width"
+                    [height]="edition.cover.height"
+                    sizes="(max-width: 560px) 82vw, (max-width: 900px) 42vw, 22vw"
+                    [alt]="edition.cover.alt"
+                  />
+                  @if (edition.isCurrent) {
+                    <span class="current-badge">Edição atual</span>
+                  }
+                </button>
+                <div class="edition-copy">
+                  <span>Edição {{ edition.edition }}</span>
+                  <h3>{{ edition.month | titlecase }} · {{ edition.year }}</h3>
+                  <div class="edition-actions">
+                    <button
+                      pButton
+                      type="button"
+                      text
+                      (click)="openEdition(edition)"
+                      [attr.data-track]="'cta-abrir-' + edition.edition"
+                    >
+                      Abrir
+                    </button>
+                    <button
+                      pButton
+                      type="button"
+                      text
+                      severity="secondary"
+                      (click)="share(edition)"
+                      [attr.aria-label]="'Compartilhar edição ' + edition.edition"
+                      [attr.data-track]="'share-edicao-' + edition.edition"
+                    >
+                      <i class="pi pi-share-alt" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+    } @placeholder {
+      <div class="archive-placeholder" aria-hidden="true"></div>
+    }
+
+    <section class="representative-cta" data-track-section="cta-representante-revista">
+      <div class="container cta-grid">
+        <span class="cta-asterisk" aria-hidden="true">*</span>
+        <div>
+          <p class="eyebrow eyebrow--light">Conteúdo também no seu ponto de venda</p>
+          <h2>Solicite seu exemplar ao seu representante DAG</h2>
+        </div>
+        <a
+          pButton
+          href="https://wa.me/558534446020?text=Olá%2C%20quero%20solicitar%20um%20exemplar%20da%20Revista%20DAG."
+          target="_blank"
+          rel="noopener"
+          data-track="cta-solicitar-revista"
+          data-testid="request-magazine"
+        >
+          Falar com representante
+          <i class="pi pi-whatsapp" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  
+

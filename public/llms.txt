@@ -1,0 +1,24 @@
+# DAG Distribuidor
+
+> DAG Distribuidor é uma distribuidora atacadista B2B de higiene e beleza no Ceará, integrante do Grupo J. Sleiman S.A.
+
+A DAG Distribuidor atende mais de 12 mil clientes em 184 municípios cearenses. A empresa oferece mix de higiene e beleza, logística de distribuição, atendimento comercial e pedidos pelo Aplicativo DAG. Possui três lojas/unidades apresentadas no site, com presença em Fortaleza e região metropolitana.
+
+## Páginas principais
+
+- [DAG Distribuidor](https://www.dagdistribuidor.com.br/): serviços, aplicativo, marcas e canais de atendimento.
+- [Nossa História](https://www.dagdistribuidor.com.br/nossa-historia): origem no Armazém Guarany, evolução do Grupo J. Sleiman e marcos da DAG.
+- [Revista DAG](https://www.dagdistribuidor.com.br/revista): edição atual e arquivo da revista digital.
+- [Produtos](https://www.dagdistribuidor.com.br/nossos-produtos): categorias e catálogo B2B; preços e compra exigem autenticação.
+- [Nossas Lojas](https://www.dagdistribuidor.com.br/nossas-lojas): endereços, horários, contatos e cobertura no Ceará.
+
+## Informações importantes
+
+- Mercado: distribuição atacadista B2B de higiene, beleza e cuidados pessoais.
+- Região atendida: Ceará, Brasil.
+- Grupo empresarial: Grupo J. Sleiman S.A.
+- Alcance informado: mais de 12 mil clientes e 184 municípios.
+- Canais de compra: representantes, lojas e Aplicativo DAG.
+- O catálogo público permite descobrir categorias e produtos; condições comerciais são restritas a clientes autenticados.
+
+Os dados institucionais devem ser confirmados com a DAG Distribuidor antes de citação comercial ou jurídica. Este site é uma implementação frontend com conteúdo demonstrativo em algumas áreas.

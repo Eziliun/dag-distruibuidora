@@ -1,0 +1,33 @@
+
+    <footer data-track-section="footer">
+      <div class="footer-top container">
+        <div class="footer-statement">
+          <p>O Ceará vende.<br /><strong>A DAG faz chegar.</strong></p>
+        </div>
+      </div>
+
+      <div class="footer-main container">
+        <section class="footer-brand">
+          <img ngSrc="/LogoDagWhite.svg" width="270" height="103" alt="DAG Distribuidor" />
+          <p>Higiene e beleza no atacado para empresas com CNPJ em todo o Ceará.</p>
+          <span class="cnpj-note">COMPRE COM CNPJ</span>
+          <div class="social" aria-label="Redes sociais">
+            @for (social of socials; track social.label) {
+              <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label"><i [class]="'pi pi-' + social.icon"></i></a>
+            }
+          </div>
+        </section>
+        <section><h2>Institucional</h2><a routerLink="/nossa-historia">Nossa História</a><a routerLink="/nossas-lojas">Nossas Lojas</a><a routerLink="/revista">Revista DAG</a><a href="https://trabalheconosco.guarany.com.br/" target="_blank" rel="noopener">Trabalhe Conosco <i class="pi pi-arrow-up-right"></i></a></section>
+        <section><h2>Atendimento</h2><a href="tel:+558534446020">(85) 3444-6020</a><a href="mailto:atendimento@dagdistribuidor.com.br">atendimento&#64;dagdistribuidor.com.br</a><p>Segunda a sexta<br />8h às 18h</p></section>
+        <section><h2>Canais de compra</h2><a routerLink="/nossos-produtos">Catálogo DAG</a><a href="https://apps.apple.com/br/app/dag/id1454807131" target="_blank" rel="noopener">App Store <i class="pi pi-arrow-up-right"></i></a><a href="https://play.google.com/store/apps/details?id=sb.dag" target="_blank" rel="noopener">Google Play <i class="pi pi-arrow-up-right"></i></a></section>
+      </div>
+
+      <div class="store-line container">
+        <div><b>Centro</b><span>R. Coronel Ferraz, 190 — Fortaleza</span></div>
+        <div><b>Ancuri</b><span>4º Anel Viário, 2161 — Fortaleza</span></div>
+        <div><b>Região Metropolitana</b><span>Unidade demonstrativa</span></div>
+      </div>
+      <div class="footer-bottom container"><span>© DAG Distribuidor · J. Sleiman S.A.</span><span>Dados comerciais demonstrativos</span></div>
+    </footer>
+  
+

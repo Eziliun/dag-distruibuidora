@@ -1,0 +1,190 @@
+
+    <section class="history-hero" data-track-section="historia-hero" data-testid="historia-hero">
+      <img
+        ngSrc="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=85"
+        fill
+        priority
+        sizes="100vw"
+        alt="Operação logística que representa a trajetória da DAG Distribuidor"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <app-breadcrumb [items]="breadcrumbs" />
+        <p class="eyebrow eyebrow--light">Desde 1961, construindo confiança</p>
+        <h1>Nossa História</h1>
+        <p>
+          A DAG Distribuidor nasceu do trabalho de uma família cearense e cresceu para conectar
+          grandes marcas a milhares de pontos de venda.
+        </p>
+      </div>
+    </section>
+
+    <section class="section story" data-track-section="origem">
+      <div class="container story-grid">
+        <header class="story-heading">
+          <p class="eyebrow">Uma história cearense</p>
+          <h2>Tudo começou com um simples armazém de irmãos</h2>
+        </header>
+        <div class="story-copy">
+          <p class="lead">
+            <strong>Em 1961, o Armazém Guarany abriu as portas em Fortaleza</strong> com uma ideia
+            direta: servir bem, cumprir a palavra e estar perto de quem movimenta o comércio local.
+          </p>
+          <p>
+            O relacionamento construído no balcão atravessou décadas. A operação ganhou escala,
+            adotou a venda externa e se transformou no Grupo J. Sleiman, mantendo a proximidade como
+            princípio de negócio.
+          </p>
+          <p>
+            <strong>Em 1993, nasceu a DAG Distribuidor</strong>, especializada em higiene e beleza.
+            Hoje, estrutura comercial, tecnologia e logística trabalham juntas para abastecer o
+            varejo em 184 municípios do Ceará.
+          </p>
+          <blockquote>
+            “Distribuir é fazer cada produto chegar ao lugar certo, no tempo certo e com a confiança
+            de sempre.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    @defer (on viewport) {
+      <section class="section awards section--tint" data-track-section="premios">
+        <div class="container">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Nossos Prêmios</p>
+              <h2>Reconhecimento que confirma a consistência</h2>
+            </div>
+            <p class="lede">
+              Resultados de mercado, cultura de trabalho e execução no ponto de venda reconhecidos
+              por organizações do setor.
+            </p>
+          </div>
+          <p-carousel
+            [value]="awards"
+            [numVisible]="2"
+            [numScroll]="1"
+            [responsiveOptions]="awardResponsiveOptions"
+            [showIndicators]="true"
+            [circular]="true"
+            aria-label="Prêmios recebidos pela DAG Distribuidor"
+            data-testid="awards-carousel"
+          >
+            <ng-template #previousicon>
+              <i class="pi pi-arrow-left award-nav-icon" aria-hidden="true"></i>
+            </ng-template>
+            <ng-template #nexticon>
+              <i class="pi pi-arrow-right award-nav-icon" aria-hidden="true"></i>
+            </ng-template>
+            <ng-template #item let-award>
+              <article class="award-card">
+                <div class="award-image">
+                  <img
+                    [ngSrc]="award.image.url"
+                    [width]="award.image.width"
+                    [height]="award.image.height"
+                    sizes="(max-width: 700px) 84vw, (max-width: 1100px) 44vw, 28vw"
+                    [alt]="award.image.alt"
+                  />
+                </div>
+                <div class="award-copy">
+                  <span>{{ award.year }}</span>
+                  <h3>{{ award.title }}</h3>
+                  <p>{{ award.description }}</p>
+                </div>
+              </article>
+            </ng-template>
+          </p-carousel>
+        </div>
+      </section>
+    } @placeholder {
+      <div class="section-placeholder" aria-hidden="true"></div>
+    }
+
+    @defer (on viewport) {
+      <section class="section timeline-section" data-track-section="linha-do-tempo">
+        <div class="container">
+          <div class="timeline-heading">
+            <div>
+              <p class="eyebrow">Linha do tempo</p>
+              <h2>Marcos de uma operação em movimento</h2>
+            </div>
+            <p id="timeline-help" class="lede">
+              Use as setas para percorrer os marcos e Enter para selecionar.
+            </p>
+          </div>
+
+          <div class="timeline-layout">
+            <div
+              class="timeline"
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="Linha do tempo da DAG Distribuidor"
+              aria-describedby="timeline-help"
+              data-testid="history-timeline"
+            >
+              @for (milestone of milestones; track milestone.year; let index = $index) {
+                <button
+                  type="button"
+                  class="timeline-node"
+                  role="tab"
+                  [class.is-active]="activeMilestone() === index"
+                  [attr.aria-selected]="activeMilestone() === index"
+                  [attr.tabindex]="activeMilestone() === index ? 0 : -1"
+                  [attr.aria-controls]="'milestone-panel-' + index"
+                  [attr.aria-label]="milestone.year + ': ' + milestone.title"
+                  (click)="selectMilestone(index)"
+                  (keydown)="onTimelineKeydown($event, index)"
+                  [attr.data-track]="'timeline-' + milestone.year"
+                >
+                  <span class="dot" aria-hidden="true"></span>
+                  <strong>{{ milestone.year }}</strong>
+                  <span>{{ milestone.title }}</span>
+                  <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                </button>
+              }
+            </div>
+
+            <div class="timeline-panel-wrap">
+              @for (milestone of milestones; track milestone.year; let index = $index) {
+                @if (activeMilestone() === index) {
+                  <article
+                    class="milestone-detail"
+                    role="tabpanel"
+                    [id]="'milestone-panel-' + index"
+                    [attr.aria-label]="'Detalhes do marco de ' + milestone.year"
+                  >
+                    <span class="detail-year">{{ milestone.year }}</span>
+                    <div>
+                      <h3>{{ milestone.title }}</h3>
+                      <p>{{ milestone.description }}</p>
+                    </div>
+                  </article>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    } @placeholder {
+      <div class="section-placeholder" aria-hidden="true"></div>
+    }
+
+    @defer (on viewport) {
+      <section class="stats-band" data-track-section="historia-numeros">
+        <div class="container stats-grid">
+          <header>
+            <p class="eyebrow eyebrow--light">A história continua</p>
+            <h2>Escala com raízes no Ceará</h2>
+          </header>
+          <app-stat-counter [value]="stats.anosDeMercado" prefix="+" label="anos de mercado" />
+          <app-stat-counter [value]="12" prefix="+" suffix=" mil" label="clientes" />
+          <app-stat-counter [value]="stats.municipios" label="municípios atendidos" />
+        </div>
+      </section>
+    } @placeholder {
+      <div class="section-placeholder section-placeholder--dark" aria-hidden="true"></div>
+    }
+  
+

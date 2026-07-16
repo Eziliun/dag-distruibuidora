@@ -1,0 +1,192 @@
+
+    <section class="hero" data-track-section="hero" data-testid="home-hero">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="hero-index"><span>01</span><span>Distribuição que move</span></div>
+          <p class="kicker">Ceará inteiro, todos os dias</p>
+          <h1>O seu varejo<br /><em>sempre abastecido.</em></h1>
+          <p class="hero-lede">
+            A DAG conecta grandes marcas a mais de 12 mil negócios com uma operação feita para a
+            realidade do varejo cearense.
+          </p>
+          <div class="hero-proof" aria-label="Indicadores de cobertura">
+            <div><strong>{{ stats.municipios }}</strong><span>municípios<br />atendidos</span></div>
+            <div><strong>{{ stats.clientes }}</strong><span>clientes<br />ativos</span></div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <p-carousel [value]="heroSlides" [numVisible]="1" [numScroll]="1" [circular]="true" [autoplayInterval]="7000" [showNavigators]="true" [showIndicators]="true" aria-label="Destaques DAG">
+            <ng-template #item let-slide let-i="index">
+              <div class="hero-slide">
+                <img [ngSrc]="slide.image" fill [priority]="i === 0" sizes="(max-width: 820px) 100vw, 72vw" [alt]="slide.alt" />
+                <div class="media-wash"></div>
+                <div class="slide-label"><span>{{ slide.eyebrow }}</span><strong>{{ slide.title }}</strong></div>
+              </div>
+            </ng-template>
+          </p-carousel>
+          <div class="coverage-stamp"><span>De Fortaleza<br />para todo o Ceará</span></div>
+        </div>
+      </div>
+      <div class="hero-marquee" aria-hidden="true">
+        <span>DAG DISTRIBUIDOR</span><i>—</i><span>HIGIENE & BELEZA</span><i>—</i><span>CEARÁ</span>
+      </div>
+    </section>
+
+    <section class="manifesto section" data-track-section="manifesto">
+      <div class="container manifesto-grid">
+        <div class="section-number">02 <span>/ 06</span></div>
+        <div class="manifesto-title">
+          <p class="eyebrow">DAG em movimento</p>
+          <h2>Distribuição não é só entregar caixas.</h2>
+        </div>
+        <div class="manifesto-copy">
+          <p>É entender o ritmo da loja, antecipar a demanda e colocar o produto certo na prateleira — na hora certa.</p>
+          <a class="editorial-link" routerLink="/nossa-historia">Conheça nossa história <i class="pi pi-arrow-up-right"></i></a>
+        </div>
+      </div>
+
+      <div class="container service-grid">
+        @for (service of services; track service.title; let i = $index) {
+          <article class="service-card">
+            <div class="service-card-top"><span class="service-no">0{{ i + 1 }}</span></div>
+            <i [class]="'pi ' + service.icon" aria-hidden="true"></i>
+            <div><h3>{{ service.title }}</h3><p>{{ service.description }}</p></div>
+          </article>
+        }
+      </div>
+    </section>
+
+    @defer (on viewport) {
+      <section class="numbers-photo" data-track-section="numeros">
+        <div class="numbers-photo-scrim"></div>
+        <div class="container numbers-photo-content">
+          <h2>O maior distribuidor do Ceará</h2>
+          <div class="numbers-photo-grid">
+            <div><strong>{{ stats.anosDeMercado }}</strong><span>Anos no mercado</span></div>
+            <div><strong>{{ stats.entregasMesDestaque }}</strong><span>Entregas por mês</span></div>
+            <div><strong>+12.000</strong><span>Clientes</span></div>
+            <div><strong>{{ stats.municipios }}</strong><span>Municípios do Ceará</span></div>
+          </div>
+        </div>
+      </section>
+    } @placeholder { <div class="defer-space"></div> }
+
+    @defer (on idle) {
+      <section class="app-showcase section" data-track-section="aplicativo">
+        <div class="container app-layout">
+          <div class="app-copy">
+            <div class="section-number light">03 <span>/ 06</span></div>
+            <p class="eyebrow light">Aplicativo DAG</p>
+            <h2>Seu pedido.<br /><em>Do seu jeito.</em></h2>
+            <p>Um canal de compra criado para deixar a rotina do varejista mais simples, rápida e inteligente.</p>
+            <ul>
+              @for (benefit of appBenefits; track benefit) {
+                <li>
+                  <i class="pi pi-check" aria-hidden="true"></i>
+                  <strong>{{ benefit }}</strong>
+                </li>
+              }
+            </ul>
+            <div class="app-download">
+              <div class="qr-block">
+                <img ngSrc="/assets/qr-dag-app-placeholder.svg" width="112" height="112" alt="QR code para baixar o aplicativo DAG" />
+                <span>Escaneie para<br />baixar o app</span>
+              </div>
+              <div class="store-badges">
+                <a href="https://play.google.com/store/apps/details?id=sb.dag" target="_blank" rel="noopener"><img ngSrc="/assets/google-play-badge.svg" width="150" height="50" alt="Baixar no Google Play" /></a>
+                <a href="https://apps.apple.com/br/app/dag/id1454807131" target="_blank" rel="noopener"><img ngSrc="/assets/app-store-badge.svg" width="150" height="50" alt="Baixar na App Store" /></a>
+              </div>
+            </div>
+          </div>
+          <div class="app-visual">
+            <div class="visual-orbit"></div>
+            <img ngSrc="/assets/dag-mobile-image.png" width="713" height="584" alt="Dois celulares exibindo o aplicativo oficial da DAG" sizes="(max-width: 800px) 94vw, 48vw" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    }
+
+    @defer (on idle) {
+      <section class="featured-products section" data-track-section="produtos-selecionados">
+        <div class="container featured-head">
+          <div>
+            <p class="eyebrow">Seleção para o varejo</p>
+            <h2>Produtos em destaque</h2>
+          </div>
+          <div class="featured-intro">
+            <p>Uma curadoria de itens com alta presença nas categorias de higiene e beleza.</p>
+            <a class="editorial-link" routerLink="/nossos-produtos" data-track="cta-home-catalogo">
+              Ver catálogo completo <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="container featured-grid">
+          @for (product of featuredProducts; track product.id; let i = $index) {
+            <a class="featured-card" routerLink="/nossos-produtos" [attr.data-track]="'home-produto-' + product.id">
+              <div class="featured-media">
+                <span class="featured-position">0{{ i + 1 }}</span>
+                @if (product.isOffer) { <span class="featured-badge">Seleção DAG</span> }
+                <img [ngSrc]="featuredImages[i]" width="420" height="420" [alt]="product.imageAlt" sizes="(max-width: 640px) 82vw, (max-width: 980px) 42vw, 22vw" loading="lazy" />
+              </div>
+              <div class="featured-copy">
+                <span>{{ product.brand.name }}</span>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.packageLabel }}</p>
+                <span class="featured-link">Ver detalhes <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    } @placeholder { <div class="defer-space"></div> }
+
+    @defer (on idle) {
+      <section class="editorial section" data-track-section="revista">
+        <div class="container editorial-layout">
+          <div class="editorial-photo">
+            <img ngSrc="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85" width="900" height="1100" alt="Produtos de beleza organizados em composição editorial" sizes="(max-width: 760px) 100vw, 42vw" loading="lazy" />
+            <div class="edition-tag"><span>Edição</span><strong>42</strong></div>
+          </div>
+          <div class="editorial-copy">
+            <div class="section-number">04 <span>/ 06</span></div>
+            <p class="eyebrow">Revista DAG</p>
+            <h2>O que vai girar na sua loja, antes de chegar à prateleira.</h2>
+            <p>Ofertas, lançamentos e leitura de categoria para comprar melhor e vender com mais inteligência.</p>
+            <a pButton routerLink="/revista" data-track="cta-revista">Explorar a edição atual <i class="pi pi-arrow-up-right"></i></a>
+            <div class="edition-note"><span>JUL — 2026</span><span>BELEZA · HIGIENE · VAREJO</span></div>
+          </div>
+        </div>
+      </section>
+    }
+
+    @defer (on idle) {
+      <section class="brands section" data-track-section="marcas">
+        <div class="container brands-head">
+          <div><div class="section-number">05 <span>/ 06</span></div><p class="eyebrow">Marcas parceiras</p></div>
+          <h2>Marcas conhecidas.<br />Mix que vende.</h2>
+          <p>Portfólio construído para cobrir as categorias de maior recorrência no ponto de venda.</p>
+        </div>
+        <div class="container brand-grid" aria-label="Marcas distribuídas">
+          @for (brand of brands; track brand) {
+            <div class="brand-tile" [attr.data-brand]="brand">
+              <span class="brand-wordmark">{{ brand }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="closing" data-track-section="conversao">
+      <span class="closing-signature" aria-hidden="true">✱</span>
+      <div class="container closing-layout">
+        <div><div class="section-number light">06 <span>/ 06</span></div><p class="eyebrow light">Vamos crescer juntos</p></div>
+        <h2>Mais produto.<br />Mais giro.<br /><em>Mais negócio.</em></h2>
+        <div class="closing-action">
+          <p>Cadastre seu CNPJ e tenha a estrutura da DAG trabalhando pelo seu varejo.</p>
+          <a pButton routerLink="/nossos-produtos" data-track="cta-cnpj-final">Quero ser cliente DAG <i class="pi pi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </section>
+  
+

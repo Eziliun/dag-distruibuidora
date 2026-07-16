@@ -1,0 +1,548 @@
+
+      .history-hero {
+        position: relative;
+        min-block-size: 520px;
+        display: grid;
+        align-items: end;
+        overflow: hidden;
+        color: #fff;
+        background: var(--green-dag-700);
+      }
+      .history-hero > img {
+        object-fit: cover;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgb(27 49 30 / 96%) 0%,
+          rgb(43 69 46 / 78%) 52%,
+          rgb(43 69 46 / 28%) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        padding-block: 9rem 4rem;
+      }
+      .hero-content app-breadcrumb {
+        display: block;
+        margin-block-end: 2.5rem;
+      }
+      .hero-content h1 {
+        max-inline-size: 10ch;
+        margin-block-end: 1rem;
+      }
+      .hero-content > p:last-child {
+        max-inline-size: 56ch;
+        margin: 0;
+        font-size: clamp(1.05rem, 2vw, 1.3rem);
+      }
+      .eyebrow--light {
+        color: #fff;
+      }
+      :host ::ng-deep .history-hero .p-breadcrumb {
+        padding: 0;
+        background: transparent;
+      }
+      :host ::ng-deep .history-hero .p-breadcrumb a,
+      :host ::ng-deep .history-hero .p-breadcrumb-item-label,
+      :host ::ng-deep .history-hero .p-breadcrumb-separator {
+        color: #fff;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: clamp(3rem, 8vw, 8rem);
+        align-items: start;
+      }
+      .story-heading {
+        position: sticky;
+        inset-block-start: 7rem;
+      }
+      .story-heading h2 {
+        max-inline-size: 13ch;
+      }
+      .story-copy {
+        max-inline-size: 66ch;
+      }
+      .story-copy p {
+        margin-block-end: 1.5rem;
+      }
+      .story-copy .lead {
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+      }
+      blockquote {
+        margin: 2.5rem 0 0;
+        padding: 1.5rem 0 1.5rem 1.5rem;
+        border-inline-start: 4px solid var(--red-dag);
+        color: var(--green-dag);
+        font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .section-intro,
+      .timeline-heading {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3rem;
+        align-items: end;
+        margin-block-end: 3rem;
+      }
+      .section-intro h2,
+      .timeline-heading h2 {
+        max-inline-size: 15ch;
+        margin: 0;
+      }
+      .awards .eyebrow::before {
+        display: none;
+      }
+      :host ::ng-deep .awards .p-carousel-content-container {
+        position: relative;
+        overflow: clip !important;
+      }
+      :host ::ng-deep .awards .p-carousel-content {
+        position: relative;
+        display: block;
+        padding: 0;
+        overflow: visible;
+      }
+      :host ::ng-deep .awards .p-carousel-viewport {
+        inline-size: 100%;
+        overflow: hidden !important;
+        scrollbar-width: none;
+      }
+      :host ::ng-deep .awards .p-carousel-viewport::-webkit-scrollbar {
+        display: none;
+      }
+      :host ::ng-deep .awards .p-carousel-viewport,
+      :host ::ng-deep .awards .p-carousel-item-list {
+        align-items: stretch;
+      }
+      :host ::ng-deep .awards .p-carousel-item-list {
+        overflow: visible;
+      }
+      :host ::ng-deep .awards .p-carousel-item {
+        display: flex;
+        min-inline-size: 0;
+        padding: 0.5rem 0.65rem 1.25rem;
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button,
+      :host ::ng-deep .awards .p-carousel-next-button {
+        position: absolute;
+        z-index: 10;
+        inset-block-start: 1.15rem;
+        inline-size: 42px;
+        block-size: 42px;
+        min-block-size: 42px;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        transform: none;
+        pointer-events: auto;
+        transition: transform 0.18s ease;
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button {
+        inset-inline: auto 4.35rem;
+      }
+      :host ::ng-deep .awards .p-carousel-next-button {
+        inset-inline-end: 1.15rem;
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button > .p-button,
+      :host ::ng-deep .awards .p-carousel-next-button > .p-button {
+        inline-size: 42px;
+        block-size: 42px;
+        min-block-size: 42px;
+        place-items: center;
+        padding: 0 !important;
+        color: var(--green-dag-700) !important;
+        background: #fff !important;
+        border: 1px solid #bdc9bf !important;
+        border-radius: 50% !important;
+        box-shadow: 0 5px 16px rgb(27 49 30 / 12%) !important;
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button:has(.p-button:not(:disabled)):hover,
+      :host ::ng-deep .awards .p-carousel-next-button:has(.p-button:not(:disabled)):hover {
+        transform: translateY(-2px);
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button > .p-button:not(:disabled):hover,
+      :host ::ng-deep .awards .p-carousel-next-button > .p-button:not(:disabled):hover {
+        color: #fff !important;
+        background: var(--green-dag-700) !important;
+      }
+      :host ::ng-deep .awards .p-carousel-prev-button > .p-button:disabled,
+      :host ::ng-deep .awards .p-carousel-next-button > .p-button:disabled {
+        opacity: 0.24;
+      }
+      :host ::ng-deep .awards .award-nav-icon {
+        font-size: 0.82rem;
+        line-height: 1;
+      }
+      :host ::ng-deep .awards .p-carousel-indicator-list {
+        gap: 0.25rem;
+        padding-block: 0.4rem 0;
+      }
+      :host ::ng-deep .awards .p-carousel-indicator {
+        display: grid;
+        place-items: center;
+      }
+      :host ::ng-deep .awards .p-carousel-indicator-button {
+        inline-size: 28px;
+        block-size: 28px;
+        min-block-size: 28px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+      }
+      :host ::ng-deep .awards .p-carousel-indicator-button::before {
+        content: '';
+        inline-size: 7px;
+        block-size: 7px;
+        background: #9bac9d;
+        border-radius: 50%;
+        transition:
+          inline-size 0.2s ease,
+          background 0.2s ease;
+      }
+      :host ::ng-deep .awards .p-carousel-indicator-active .p-carousel-indicator-button::before {
+        inline-size: 20px;
+        background: var(--green-dag);
+        border-radius: 999px;
+      }
+      .award-card {
+        inline-size: 100%;
+        min-inline-size: 0;
+        min-block-size: 440px;
+        block-size: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid #d8e1d9;
+        border-radius: 18px;
+        box-shadow: var(--shadow-1);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .award-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-2);
+      }
+      .award-image {
+        flex: 0 0 auto;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--green-dag-50);
+        border-block-end: 1px solid #e0e7e1;
+      }
+      .award-image img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        object-position: 50% 45%;
+        filter: saturate(0.78) sepia(0.06) contrast(0.96);
+      }
+      .award-copy {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 1.6rem;
+      }
+      .award-copy > span {
+        color: var(--green-dag);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+      }
+      .award-copy h3 {
+        margin: 0.65rem 0;
+      }
+      .award-copy p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .timeline-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr);
+        gap: clamp(2rem, 6vw, 6rem);
+        align-items: start;
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        inset-block: 30px;
+        inset-inline-start: 19px;
+        inline-size: 2px;
+        background: #b9c9bb;
+      }
+      .timeline-node {
+        position: relative;
+        z-index: 1;
+        inline-size: 100%;
+        min-inline-size: 0;
+        min-block-size: 72px;
+        display: grid;
+        grid-template-columns: 38px 64px minmax(0, 1fr) auto;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.65rem 0.75rem 0.65rem 0;
+        color: var(--green-dag-700);
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        appearance: none;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .timeline-node .dot {
+        grid-column: 1;
+        inline-size: 18px;
+        block-size: 18px;
+        margin: auto;
+        background: #fff;
+        border: 3px solid var(--green-dag);
+        border-radius: 50%;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+      .timeline-node strong {
+        grid-column: 2;
+        font-size: 1.05rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .timeline-node > span:last-of-type {
+        grid-column: 3;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .timeline-node i {
+        grid-column: 4;
+        color: var(--green-dag);
+        font-size: 0.8rem;
+        opacity: 0;
+        translate: -4px 0;
+        transition:
+          opacity 0.2s ease,
+          translate 0.2s ease;
+      }
+      .timeline-node.is-active {
+        background: var(--green-dag-50) !important;
+        border-color: #cad8cc !important;
+      }
+      .timeline-node.is-active .dot {
+        background: var(--green-dag-active);
+        border-color: var(--green-dag-active);
+        box-shadow: 0 0 0 6px rgb(0 141 16 / 13%);
+        transform: scale(1.12);
+        animation: timeline-pulse 1.8s ease-out infinite;
+      }
+      @keyframes timeline-pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgb(0 141 16 / 32%);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 13px rgb(0 141 16 / 0%);
+        }
+      }
+      .timeline-node.is-active i {
+        opacity: 1;
+        translate: 0;
+      }
+      .timeline-node:not(.is-active):hover {
+        background: rgb(236 239 236 / 65%) !important;
+        transform: translateX(2px);
+      }
+      .timeline-panel-wrap {
+        position: sticky;
+        inset-block-start: 7rem;
+      }
+      .milestone-detail {
+        position: relative;
+        display: grid;
+        gap: 1.5rem;
+        min-block-size: 430px;
+        align-content: end;
+        margin: 0;
+        padding: clamp(2rem, 5vw, 4rem);
+        overflow: hidden;
+        color: #fff;
+        background:
+          linear-gradient(145deg, rgb(255 255 255 / 4%), transparent 55%), var(--green-dag-700);
+        border-radius: 20px;
+        box-shadow: var(--shadow-2);
+      }
+      .milestone-detail::after {
+        content: '*';
+        position: absolute;
+        inset-block-start: -5rem;
+        inset-inline-end: -1rem;
+        color: rgb(255 255 255 / 5%);
+        font-size: 18rem;
+        font-weight: 900;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .detail-year {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.7;
+      }
+      .milestone-detail h3 {
+        position: relative;
+        z-index: 1;
+        margin-block-end: 0.5rem;
+        font-size: clamp(1.35rem, 3vw, 2rem);
+      }
+      .milestone-detail p {
+        position: relative;
+        z-index: 1;
+        max-inline-size: 64ch;
+        margin: 0;
+        color: #dce7dd;
+      }
+
+      .stats-band {
+        padding-block: clamp(4rem, 7vw, 6rem);
+        color: #fff;
+        background: var(--green-dag-700);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        gap: 2rem;
+        align-items: end;
+      }
+      .stats-grid h2 {
+        max-inline-size: 12ch;
+        margin: 0;
+        font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      }
+      .section-placeholder {
+        min-block-size: 480px;
+        background: var(--green-dag-50);
+      }
+      .section-placeholder--dark {
+        min-block-size: 260px;
+        background: var(--green-dag-700);
+      }
+
+      /* Contraste: texto corrente usa #2b452e em superfícies claras; branco só aparece sobre #2b452e. */
+      @media (max-width: 900px) {
+        .story-grid,
+        .section-intro,
+        .timeline-heading {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .story-heading {
+          position: static;
+        }
+        .timeline-layout {
+          grid-template-columns: minmax(255px, 0.9fr) minmax(0, 1.1fr);
+          gap: 2rem;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stats-grid header {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 720px) {
+        .timeline-layout {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .timeline-panel-wrap {
+          position: static;
+        }
+        .milestone-detail {
+          min-block-size: 330px;
+        }
+      }
+      @media (max-width: 560px) {
+        .history-hero {
+          min-block-size: 470px;
+        }
+        .hero-content {
+          padding-block-end: 3rem;
+        }
+        .milestone-detail {
+          gap: 0.75rem;
+        }
+        .timeline-node {
+          grid-template-columns: 34px 58px minmax(0, 1fr) auto;
+          gap: 0.5rem;
+          padding-inline-end: 0.4rem;
+        }
+        .timeline::before {
+          inset-inline-start: 17px;
+        }
+        :host ::ng-deep .awards .p-carousel-content {
+          padding: 0;
+        }
+        :host ::ng-deep .awards .p-carousel-prev-button,
+        :host ::ng-deep .awards .p-carousel-next-button,
+        :host ::ng-deep .awards .p-carousel-prev-button > .p-button,
+        :host ::ng-deep .awards .p-carousel-next-button > .p-button {
+          inline-size: 36px;
+          block-size: 36px;
+          min-block-size: 36px;
+        }
+        :host ::ng-deep .awards .p-carousel-prev-button {
+          inset-block-start: 0.95rem;
+          inset-inline: auto 3.65rem;
+        }
+        :host ::ng-deep .awards .p-carousel-next-button {
+          inset-block-start: 0.95rem;
+          inset-inline-end: 0.85rem;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid header {
+          grid-column: auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .award-card,
+        .timeline-node .dot {
+          transition: none;
+        }
+        .award-card:hover {
+          transform: none;
+        }
+        .timeline-node.is-active .dot {
+          animation: none;
+        }
+      }
+    
+

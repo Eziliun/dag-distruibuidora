@@ -1,0 +1,20 @@
+:root {
+  --green-dag-700: #2b452e;
+  --green-dag: #3d6141;
+  --green-dag-active: #008d10;
+  --green-dag-link: #72a68d;
+  --green-dag-50: #ecefec;
+  --red-dag: #b70201;
+  --dag-green-gradient: linear-gradient(180deg, #77bd80 0%, #648167 100%);
+  --ink: #172119;
+  --muted: #59655c;
+  --white: #fff;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-1: 0 10px 30px rgb(43 69 46 / 10%);
+  --shadow-2: 0 18px 44px rgb(25 48 29 / 18%);
+  --container: min(1180px, calc(100% - 2rem));
+}
+
+/* Contrast note: body copy uses #2b452e on white; white only sits on #3d6141/#2b452e.
+   #008d10 and #72a68d are reserved for non-text accents or sufficiently large text. */

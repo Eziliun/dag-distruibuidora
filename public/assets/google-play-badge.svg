@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="50" viewBox="0 0 168 50" role="img" aria-labelledby="title desc">
+  <title id="title">Disponível no Google Play</title>
+  <desc id="desc">Badge provisório do Google Play.</desc>
+  <rect width="168" height="50" rx="9" fill="#111111"/>
+  <path d="m13 10 20 15-20 15V10Z" fill="#72a68d"/>
+  <path d="m13 10 12 18 8-3-20-15Z" fill="#77bd80"/>
+  <path d="m13 40 12-18 8 3-20 15Z" fill="#b70201"/>
+  <text x="46" y="18" fill="#fff" font-family="Arial, sans-serif" font-size="8.5">DISPONÍVEL NO</text>
+  <text x="46" y="37" fill="#fff" font-family="Arial, sans-serif" font-size="19" font-weight="700">Google Play</text>
+</svg>

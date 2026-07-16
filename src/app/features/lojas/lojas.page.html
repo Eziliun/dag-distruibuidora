@@ -1,0 +1,153 @@
+<section class="page-hero stores-hero">
+  <div class="container">
+    <app-breadcrumb [items]="[{ label: 'Nossas Lojas' }]" />
+    <p class="eyebrow light">Presença em Fortaleza</p>
+    <h1>Nossas Lojas</h1>
+    <p>Veja endereço, telefone, WhatsApp e mapa das unidades DAG.</p>
+  </div>
+</section>
+
+<section class="section stores-section" data-track-section="lojas-explorer">
+  <div class="container stores-container">
+    <div class="stores-board">
+      <div class="stores-list-panel" aria-label="Unidades DAG">
+        <div class="stores-list-heading">
+          <p class="eyebrow">Atendimento presencial</p>
+          <h2>Nossas Lojas</h2>
+        </div>
+
+        <div class="store-location-list">
+          @for (store of stores.stores(); track store.id) {
+            <article class="store-location-card" [class.is-active]="selectedStore().id === store.id">
+              <button
+                type="button"
+                class="store-location-main"
+                (click)="selectStore(store)"
+                [attr.aria-pressed]="selectedStore().id === store.id"
+                [attr.data-track]="'loja-selecionar-' + store.id"
+              >
+                <span class="store-pin" aria-hidden="true"><i class="pi pi-map-marker"></i></span>
+                <span class="store-copy">
+                  <strong>{{ store.name }}</strong>
+                  <span>{{ fullAddress(store) }}</span>
+                  <small>{{ store.phone }}</small>
+                </span>
+              </button>
+
+              <div class="store-actions">
+                <button
+                  type="button"
+                  class="map-button"
+                  (click)="selectStore(store)"
+                  [attr.data-track]="'loja-ver-mapa-' + store.id"
+                >
+                  Ver no Mapa
+                </button>
+                <a
+                  class="whatsapp-link"
+                  [href]="whatsappUrl(store)"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.data-track]="'loja-whatsapp-' + store.id"
+                >
+                  <i class="pi pi-whatsapp" aria-hidden="true"></i>
+                  <span>Falar com a loja</span>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+
+      <aside class="map-panel" aria-label="Mapa da loja selecionada">
+        <div class="map-toolbar">
+          <div>
+            <span>Mostrando no mapa</span>
+            <strong>{{ selectedStore().name }}</strong>
+          </div>
+          <a
+            pButton
+            class="p-button-sm p-button-outlined"
+            [href]="selectedStore().directionsUrl"
+            target="_blank"
+            rel="noopener"
+            data-track="loja-abrir-google-maps"
+          >
+            <i class="pi pi-directions" aria-hidden="true"></i>
+            Abrir rota
+          </a>
+        </div>
+
+        <iframe
+          [src]="mapUrl()"
+          [title]="'Mapa da ' + selectedStore().name"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="stats section--dark" aria-label="Números da DAG">
+  <div class="container stats-grid">
+    <app-stat-counter [value]="stats.anosDeMercado" prefix="+" label="anos de mercado" />
+    <app-stat-counter [value]="clientCount" prefix="+" suffix=" mil" label="clientes" />
+    <app-stat-counter [value]="stats.municipios" label="municípios atendidos" />
+    <div class="stat-item"><strong>3</strong><span>lojas em Fortaleza</span></div>
+  </div>
+</section>
+
+@defer (on idle) {
+  <section class="section section--tint coverage">
+    <div class="container coverage-grid">
+      <div>
+        <p class="eyebrow">Cobertura estadual</p>
+        <h2>184 municípios atendidos</h2>
+        <p class="lede">
+          A DAG Distribuidor combina centros de operação, força comercial e rotas regulares
+          para chegar ao varejo em todo o Ceará.
+        </p>
+        <table>
+          <caption class="sr-only">Resumo acessível da cobertura</caption>
+          <tbody>
+            <tr><th>Estado</th><td>Ceará</td></tr>
+            <tr><th>Municípios atendidos</th><td>184</td></tr>
+            <tr><th>Principal base</th><td>Fortaleza</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="coverage-map-card">
+        <div class="coverage-map-header">
+          <div>
+            <span>Cobertura DAG</span>
+            <strong>184 municípios</strong>
+          </div>
+          <small>Mapa de referência</small>
+        </div>
+
+        <div class="coverage-map-frame">
+          <iframe
+            title="Mapa do Ceará com cobertura DAG"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-41.55%2C-7.95%2C-37.15%2C-2.65&layer=mapnik"
+          ></iframe>
+          <div class="coverage-map-wash" aria-hidden="true"></div>
+          <div class="coverage-map-note" aria-hidden="true">
+            <strong>Fortaleza</strong>
+            <span>base operacional e comercial</span>
+          </div>
+        </div>
+
+        <ul class="coverage-regions" aria-label="Regiões de cobertura">
+          <li><span>Litoral</span><strong>rotas semanais</strong></li>
+          <li><span>Sertão</span><strong>atendimento ativo</strong></li>
+          <li><span>Cariri</span><strong>presença comercial</strong></li>
+        </ul>
+
+        <figcaption>Mapa de referência. Base cartográfica: OpenStreetMap.</figcaption>
+      </figure>
+    </div>
+  </section>
+}

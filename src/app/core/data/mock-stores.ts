@@ -1,0 +1,81 @@
+import { Store } from '../models';
+
+export const MOCK_STORES: readonly Store[] = [
+  {
+    id: 'governador-sampaio',
+    name: 'Loja Governador Sampaio',
+    streetAddress: 'Rua Governador Sampaio, 41',
+    district: 'Centro',
+    city: 'Fortaleza',
+    state: 'CE',
+    postalCode: '60055-055',
+    phone: '(85) 3444-6010',
+    whatsapp: '558534446010',
+    hours: {
+      label: 'Segunda a sexta, das 8h às 17h',
+      schemaValue: ['Mo-Fr 08:00-17:00'],
+    },
+    latitude: -3.7262,
+    longitude: -38.5262,
+    directionsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Rua+Governador+Sampaio+41+Centro+Fortaleza+CE',
+    image: {
+      url: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Fachada de loja atacadista, imagem ilustrativa da Loja DAG Governador Sampaio',
+      width: 1200,
+      height: 800,
+    },
+    isMock: false,
+  },
+  {
+    id: 'coronel-ferraz',
+    name: 'Loja Coronel Ferraz',
+    streetAddress: 'R. Cel. Ferraz, 190',
+    district: 'Centro',
+    city: 'Fortaleza',
+    state: 'CE',
+    postalCode: '60060-150',
+    phone: '(85) 3444-6020',
+    whatsapp: '558534446020',
+    hours: {
+      label: 'Segunda a sexta, das 8h às 17h',
+      schemaValue: ['Mo-Fr 08:00-17:00'],
+    },
+    latitude: -3.72688,
+    longitude: -38.5227,
+    directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Rua+Coronel+Ferraz+190+Fortaleza+CE',
+    image: {
+      url: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Centro de distribuição com operação logística, imagem ilustrativa da Loja Coronel Ferraz',
+      width: 1200,
+      height: 800,
+    },
+    isMock: false,
+  },
+  {
+    id: 'anel-viario',
+    name: 'Loja Anél Viário',
+    streetAddress: 'Anel Viário de Fortaleza, 2161',
+    district: 'Ancuri',
+    city: 'Fortaleza',
+    state: 'CE',
+    postalCode: '60877-700',
+    phone: '(85) 3444-6030',
+    whatsapp: '558534446030',
+    hours: {
+      label: 'Segunda a sexta, das 8h às 18h; sábado, das 8h às 12h',
+      schemaValue: ['Mo-Fr 08:00-18:00', 'Sa 08:00-12:00'],
+    },
+    latitude: -3.86725,
+    longitude: -38.5144,
+    directionsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Anel+Viario+de+Fortaleza+2161+Ancuri+Fortaleza+CE',
+    image: {
+      url: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Galpão atacadista, imagem ilustrativa da Loja Anél Viário',
+      width: 1200,
+      height: 800,
+    },
+    isMock: false,
+  },
+] as const;

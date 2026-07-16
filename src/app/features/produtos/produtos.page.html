@@ -1,0 +1,308 @@
+
+    <section class="catalog-head" data-track-section="catalogo-cabecalho">
+      <div class="container">
+        <app-breadcrumb [items]="[{ label: 'Produtos' }]" />
+        <div class="headline">
+          <div>
+            <p class="eyebrow">Catálogo profissional</p>
+            <h1>Produtos para o varejo cearense</h1>
+            <p>
+              Explore nosso mix de higiene, beleza e cuidados pessoais por categoria, marca ou
+              embalagem.
+            </p>
+          </div>
+          <div class="catalog-summary" aria-label="Resumo do catálogo">
+            <strong>{{ total() }}</strong>
+            <span>produtos encontrados</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" data-track-section="catalogo-produtos">
+      <div class="container">
+        <div class="catalog-tools" role="search" aria-label="Filtros do catálogo">
+          <button
+            pButton
+            type="button"
+            class="categories-button"
+            (click)="categoryDrawer.set(true)"
+            data-track="catalogo-abrir-categorias"
+          >
+            <i class="pi pi-filter" aria-hidden="true"></i>
+            Categorias
+          </button>
+
+          <label class="search-field">
+            <span class="sr-only">Buscar produtos</span>
+            <i class="pi pi-search" aria-hidden="true"></i>
+            <input
+              pInputText
+              type="search"
+              placeholder="Buscar produto, marca ou código"
+              [value]="search()"
+              (input)="updateSearch($event)"
+              data-testid="catalog-search"
+            />
+          </label>
+
+          <p-multiselect
+            [options]="brandOptions()"
+            optionLabel="name"
+            optionValue="id"
+            [ngModel]="selectedBrands()"
+            (onChange)="setBrands($event.value)"
+            placeholder="Todas as marcas"
+            selectedItemsLabel="{0} marcas"
+            ariaLabel="Filtrar por marca"
+            data-testid="brand-filter"
+          />
+
+          <p-select
+            [options]="sortOptions"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="sort()"
+            (onChange)="setSort($event.value)"
+            ariaLabel="Ordenar produtos"
+            data-testid="catalog-sort"
+          />
+
+          <div class="layout-toggle" role="group" aria-label="Modo de visualização">
+            <button
+              type="button"
+              [class.active]="layout() === 'grid'"
+              [attr.aria-pressed]="layout() === 'grid'"
+              (click)="layout.set('grid')"
+              aria-label="Visualizar em grade"
+              data-track="catalogo-layout-grade"
+            >
+              <i class="pi pi-th-large" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              [class.active]="layout() === 'list'"
+              [attr.aria-pressed]="layout() === 'list'"
+              (click)="layout.set('list')"
+              aria-label="Visualizar em lista"
+              data-track="catalogo-layout-lista"
+            >
+              <i class="pi pi-list" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="category-sidebar" aria-label="Categorias de produtos">
+            <div class="category-heading">
+              <i class="pi pi-box" aria-hidden="true"></i>
+              <div>
+                <p>Navegue pelo mix</p>
+                <h2>Categorias</h2>
+              </div>
+              <span class="category-total">{{ allProductCount() }} itens</span>
+            </div>
+            <button [class.selected]="!category()" (click)="setCategory('')">
+              <span class="category-name">Todos os produtos</span
+              ><span class="category-count">{{ allProductCount() }}</span>
+            </button>
+            @for (item of products.categories(); track item.id) {
+              <button [class.selected]="category() === item.id" (click)="setCategory(item.id)">
+                <span class="category-name">{{ item.name }}</span
+                ><span class="category-count">{{ item.count }}</span>
+              </button>
+            }
+          </aside>
+
+          <div class="results" aria-live="polite">
+            @if (loading()) {
+              <div class="loading" role="status">
+                <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+                Carregando produtos…
+              </div>
+            } @else if (!items().length) {
+              <div class="empty-state" data-testid="catalog-empty-state">
+                <i class="pi pi-search" aria-hidden="true"></i>
+                <h2>Nenhum produto encontrado</h2>
+                <p>Revise os filtros ou busque por outro nome, marca ou código.</p>
+                <button pButton type="button" (click)="clearFilters()">Limpar filtros</button>
+              </div>
+            } @else {
+              @defer (on viewport) {
+                <p-dataView
+                  [value]="items()"
+                  [layout]="layout()"
+                  [paginator]="true"
+                  [rows]="12"
+                  [rowsPerPageOptions]="[12, 24, 36]"
+                >
+                  <ng-template #grid let-gridItems>
+                    <div class="product-grid">
+                      @for (product of gridItems; track product.id) {
+                        <article class="product-card" [attr.data-testid]="'product-' + product.id">
+                          <button
+                            class="product-open"
+                            type="button"
+                            (click)="openProduct(product)"
+                            [attr.aria-label]="'Ver detalhes de ' + product.name"
+                            [attr.data-track]="'catalogo-produto-' + product.id"
+                          >
+                            <span class="product-image">
+                              <img
+                                [ngSrc]="product.imageUrl"
+                                width="600"
+                                height="600"
+                                [alt]="product.imageAlt"
+                                sizes="(max-width: 650px) 90vw, (max-width: 1000px) 42vw, 20vw"
+                              />
+                              <span class="detail-hint">
+                                <i class="pi pi-search-plus" aria-hidden="true"></i> Ver detalhes
+                              </span>
+                            </span>
+                            <span class="product-copy">
+                              <span class="brand">{{ product.brand.name }}</span>
+                              <strong>{{ product.name }}</strong>
+                              <span class="product-data">
+                                <span class="code">{{ product.code }}</span>
+                                <span class="meta">{{ product.packageLabel }}</span>
+                              </span>
+                              <span class="card-action">
+                                Ver ficha do produto
+                                <i class="pi pi-arrow-right" aria-hidden="true"></i>
+                              </span>
+                            </span>
+                          </button>
+                        </article>
+                      }
+                    </div>
+                  </ng-template>
+
+                  <ng-template #list let-listItems>
+                    <div class="product-list">
+                      @for (product of listItems; track product.id) {
+                        <article class="product-row" [attr.data-testid]="'product-' + product.id">
+                          <img
+                            [ngSrc]="product.imageUrl"
+                            width="180"
+                            height="180"
+                            [alt]="product.imageAlt"
+                            sizes="12vw"
+                          />
+                          <div>
+                            <span class="brand">{{ product.brand.name }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <p>Cód. {{ product.code }} · {{ product.packageLabel }}</p>
+                          </div>
+                          <button pButton type="button" (click)="openProduct(product)">
+                            <i class="pi pi-eye" aria-hidden="true"></i>
+                            Ver detalhes
+                          </button>
+                        </article>
+                      }
+                    </div>
+                  </ng-template>
+                </p-dataView>
+              } @placeholder {
+                <div class="loading">Preparando catálogo…</div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p-drawer
+      [visible]="categoryDrawer()"
+      (visibleChange)="categoryDrawer.set($event)"
+      position="left"
+      header="Categorias"
+    >
+      <nav class="drawer-cats" aria-label="Categorias de produtos">
+        <button (click)="setCategoryFromDrawer('')">Todos os produtos</button>
+        @for (item of products.categories(); track item.id) {
+          <button (click)="setCategoryFromDrawer(item.id)">
+            <span>{{ item.name }}</span
+            ><span>{{ item.count }}</span>
+          </button>
+        }
+      </nav>
+    </p-drawer>
+
+    <p-dialog
+      [visible]="dialogOpen()"
+      (visibleChange)="closeDialog($event)"
+      [modal]="true"
+      [draggable]="false"
+      [resizable]="false"
+      [dismissableMask]="true"
+      [style]="{ width: 'min(920px, 94vw)' }"
+      [header]="selectedProduct()?.name ?? 'Detalhes do produto'"
+    >
+      @if (selectedProduct(); as product) {
+        <div class="product-dialog" data-testid="product-details-dialog">
+          <div class="dialog-media">
+            <div class="zoom-viewport">
+              <img
+                [ngSrc]="product.imageUrl"
+                width="600"
+                height="600"
+                [alt]="product.imageAlt"
+                sizes="(max-width: 700px) 88vw, 36vw"
+                [style.transform]="'scale(' + zoom() + ')'"
+              />
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Controles de ampliação da imagem">
+              <button
+                type="button"
+                (click)="changeZoom(-0.2)"
+                [disabled]="zoom() <= 1"
+                aria-label="Reduzir imagem"
+              >
+                <i class="pi pi-search-minus" aria-hidden="true"></i>
+              </button>
+              <span aria-live="polite">{{ zoomPercent() }}%</span>
+              <button
+                type="button"
+                (click)="changeZoom(0.2)"
+                [disabled]="zoom() >= 2"
+                aria-label="Ampliar imagem"
+              >
+                <i class="pi pi-search-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="dialog-copy">
+            <p class="eyebrow"><span aria-hidden="true">*</span> {{ product.brand.name }}</p>
+            <h2>{{ product.name }}</h2>
+            <p class="dialog-lead">
+              Item do catálogo profissional DAG para abastecimento do varejo de higiene e beleza.
+            </p>
+            <dl>
+              <div>
+                <dt>Código</dt>
+                <dd>{{ product.code }}</dd>
+              </div>
+              <div>
+                <dt>Marca</dt>
+                <dd>{{ product.brand.name }}</dd>
+              </div>
+              <div>
+                <dt>Categoria</dt>
+                <dd>{{ selectedCategoryName() }}</dd>
+              </div>
+              <div>
+                <dt>Embalagem</dt>
+                <dd>{{ product.packageLabel }}</dd>
+              </div>
+            </dl>
+            <p class="catalog-note">
+              <i class="pi pi-info-circle" aria-hidden="true"></i>
+              Imagens e informações são ilustrativas. Consulte um representante DAG para detalhes
+              comerciais.
+            </p>
+          </div>
+        </div>
+      }
+    </p-dialog>
+  
+

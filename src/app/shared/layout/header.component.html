@@ -1,0 +1,27 @@
+
+    <header class="header" [class.compact]="compact()" [class.hidden]="hidden()" data-track-section="header">
+      <div class="bar container">
+        <a routerLink="/" aria-label="DAG Distribuidor — página inicial" data-track="logo-home">
+          <img [ngSrc]="compact() ? '/LogoDagWhite.svg' : '/LogoDag.svg'" width="308" height="117" alt="DAG Distribuidor" priority />
+        </a>
+        <nav aria-label="Navegação principal">
+          @for (item of nav; track item.label) {
+            @if (item.external) {
+              <a [href]="item.path" target="_blank" rel="noopener" data-track="nav-external">{{ item.label }}</a>
+            } @else {
+              <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact: item.path === '/'}">{{ item.label }}</a>
+            }
+          }
+        </nav>
+        <button class="menu" type="button" (click)="drawer.set(true)" aria-label="Abrir menu"><i class="pi pi-bars"></i></button>
+      </div>
+    </header>
+    <p-drawer [(visible)]="drawer" position="right" styleClass="mobile-drawer" ariaLabel="Menu principal">
+      <nav class="mobile-nav" aria-label="Navegação móvel">
+        @for (item of nav; track item.label) {
+          <a [routerLink]="item.external ? null : item.path" [href]="item.external ? item.path : null" [target]="item.external ? '_blank' : undefined" rel="noopener" (click)="drawer.set(false)">{{ item.label }}</a>
+        }
+      </nav>
+    </p-drawer>
+  
+
